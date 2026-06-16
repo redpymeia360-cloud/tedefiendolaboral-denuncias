@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de denuncia laboral Te Defiendo Laboral: registro de casos, seguimiento, tickets, WhatsApp y reportes PDF." />
+  <title>Te Defiendo Laboral | Sistema de Denuncia Laboral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <a href="#inicio" class="brand" aria-label="Te Defiendo Laboral inicio">
+        <span class="brand-icon">TDL</span>
+        <span>
+          <strong>Te Defiendo Laboral</strong>
+          <small>Denuncia y seguimiento online</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#denuncia">Crear denuncia</a>
+        <a href="#seguimiento">Seguimiento cliente</a>
+        <a href="#admin">Administrador</a>
+      </div>
+    </nav>
+
+    <section class="hero-content" id="inicio">
+      <div class="hero-copy">
+        <span class="pill">Sistema demo para GitHub Pages</span>
+        <h1>Plataforma de denuncia laboral con tickets, WhatsApp y reportes.</h1>
+        <p>Registra casos laborales, guarda los datos en una base interna del navegador, permite seguimiento por ticket y entrega un panel administrativo para gestionar clientes y resultados.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#denuncia">Ingresar denuncia</a>
+          <a class="btn secondary" href="#admin">Ver panel admin</a>
+        </div>
+        <div class="trust-row">
+          <span>Despidos</span>
+          <span>Ley Karin</span>
+          <span>Finiquitos</span>
+          <span>Remuneraciones</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="ticket-preview">
+          <div class="ticket-header">
+            <span class="dot"></span>
+            <span>Ticket generado</span>
+          </div>
+          <strong id="previewTicket">TDL-20260616-0001</strong>
+          <p>El cliente recibe un número para consultar y enviar hasta 10 mensajes de seguimiento.</p>
+          <div class="mini-stats">
+            <div><b id="statTotalHero">0</b><small>Casos</small></div>
+            <div><b id="statOpenHero">0</b><small>En gestión</small></div>
+            <div><b id="statWonHero">0</b><small>Ganados</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section intro-grid">
+      <article class="feature-card">
+        <span>01</span>
+        <h3>Registro completo</h3>
+        <p>Nombre, teléfono WhatsApp, empresa denunciada, cargo, tipo de denuncia, fecha y descripción del caso.</p>
+      </article>
+      <article class="feature-card">
+        <span>02</span>
+        <h3>Seguimiento por ticket</h3>
+        <p>El cliente puede volver a escribir al mismo caso hasta 10 mensajes, sin perder el historial.</p>
+      </article>
+      <article class="feature-card">
+        <span>03</span>
+        <h3>Panel de administrador</h3>
+        <p>Visualización de casos, estados, notas internas, WhatsApp Web y reportes descargables en PDF.</p>
+      </article>
+    </section>
+
+    <section class="section two-columns" id="denuncia">
+      <div>
+        <span class="eyebrow">Formulario del cliente</span>
+        <h2>Ingresar denuncia laboral</h2>
+        <p class="section-text">Complete los datos principales del caso. El sistema generará automáticamente un número de ticket para seguimiento.</p>
+        <div class="info-box">
+          <strong>Importante:</strong> Esta versión funciona en GitHub Pages con base de datos interna localStorage. Para producción real se recomienda conectar Supabase, MySQL o Firebase con autenticación segura.
+        </div>
+      </div>
+
+      <form id="caseForm" class="panel form-panel">
+        <div class="form-grid">
+          <label>Nombre completo
+            <input type="text" id="clientName" required placeholder="Ej: María González" />
+          </label>
+          <label>Teléfono WhatsApp
+            <input type="tel" id="clientPhone" required placeholder="Ej: +56912345678" />
+          </label>
+          <label>Correo electrónico
+            <input type="email" id="clientEmail" placeholder="correo@ejemplo.cl" />
+          </label>
+          <label>Nombre de la empresa
+            <input type="text" id="companyName" required placeholder="Ej: Empresa SpA" />
+          </label>
+          <label>Cargo en la empresa
+            <input type="text" id="jobRole" required placeholder="Ej: Administrativo, vendedor, técnico" />
+          </label>
+          <label>Fecha del hecho
+            <input type="date" id="incidentDate" required />
+          </label>
+          <label>Tipo de denuncia
+            <select id="complaintType" required>
+              <option value="">Seleccione una opción</option>
+              <option>Despido injustificado</option>
+              <option>Finiquito impago o mal calculado</option>
+              <option>Acoso laboral / Ley Karin</option>
+              <option>No pago de remuneraciones</option>
+              <option>Horas extras impagas</option>
+              <option>Vulneración de derechos fundamentales</option>
+              <option>Accidente laboral</option>
+              <option>Contrato o anexo irregular</option>
+              <option>Otro caso laboral</option>
+            </select>
+          </label>
+          <label>Nivel de urgencia
+            <select id="urgency" required>
+              <option>Normal</option>
+              <option>Alta</option>
+              <option>Muy urgente</option>
+            </select>
+          </label>
+        </div>
+        <label>Descripción del caso
+          <textarea id="caseDescription" required rows="7" placeholder="Explique qué ocurrió, fechas, personas involucradas, documentos disponibles y qué necesita resolver."></textarea>
+        </label>
+        <label>Documentos disponibles / evidencia
+          <input type="text" id="evidence" placeholder="Ej: carta de despido, liquidaciones, contrato, pantallazos, correos" />
+        </label>
+        <div class="checkbox-row">
+          <input type="checkbox" id="privacyAccept" required />
+          <label for="privacyAccept">Acepto que mis datos sean revisados por el administrador para evaluar mi denuncia laboral.</label>
+        </div>
+        <button class="btn primary full" type="submit">Enviar denuncia y generar ticket</button>
+        <div id="caseSuccess" class="success-message hidden"></div>
+      </form>
+    </section>
+
+    <section class="section two-columns reverse" id="seguimiento">
+      <div class="panel form-panel">
+        <h3>Consultar ticket y enviar mensaje</h3>
+        <p class="muted">Ingrese el número de ticket y teléfono WhatsApp registrado. El cliente puede enviar hasta 10 mensajes adicionales.</p>
+        <form id="followForm">
+          <label>N° ticket
+            <input type="text" id="followTicket" required placeholder="Ej: TDL-20260616-0001" />
+          </label>
+          <label>Teléfono WhatsApp registrado
+            <input type="tel" id="followPhone" required placeholder="Ej: +56912345678" />
+          </label>
+          <label>Nuevo mensaje para el administrador
+            <textarea id="followMessage" required rows="5" placeholder="Escriba una actualización del caso o respuesta al asistente."></textarea>
+          </label>
+          <button class="btn secondary full" type="submit">Enviar mensaje al ticket</button>
+        </form>
+        <div id="followResult" class="follow-result hidden"></div>
+      </div>
+      <div>
+        <span class="eyebrow">Área cliente</span>
+        <h2>Seguimiento del caso sin perder información</h2>
+        <p class="section-text">Cada mensaje queda guardado dentro del historial del ticket. El administrador puede revisar el avance, contestar por WhatsApp Web y actualizar el estado del caso.</p>
+        <div class="timeline-card">
+          <div><b>1</b><span>Cliente crea denuncia</span></div>
+          <div><b>2</b><span>Sistema genera ticket</span></div>
+          <div><b>3</b><span>Administrador responde por WhatsApp</span></div>
+          <div><b>4</b><span>Se registra seguimiento y resultado</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Panel privado demo</span>
+          <h2>Administrador de denuncias laborales</h2>
+          <p class="section-text">Clave demo: <strong>admin123</strong>. En un sistema real esta clave debe reemplazarse por autenticación segura.</p>
+        </div>
+        <button class="btn danger ghost" id="clearDataBtn" type="button">Borrar demo local</button>
+      </div>
+
+      <div class="panel login-panel" id="loginPanel">
+        <h3>Acceso administrador</h3>
+        <form id="adminLogin" class="login-form">
+          <label>Contraseña
+            <input type="password" id="adminPassword" placeholder="admin123" required />
+          </label>
+          <button class="btn primary" type="submit">Ingresar</button>
+        </form>
+        <p id="loginError" class="error-message hidden">Contraseña incorrecta.</p>
+      </div>
+
+      <div class="admin-dashboard hidden" id="adminDashboard">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total casos</span><strong id="statTotal">0</strong></article>
+          <article class="stat-card"><span>En seguimiento</span><strong id="statOpen">0</strong></article>
+          <article class="stat-card"><span>Casos ganados</span><strong id="statWon">0</strong></article>
+          <article class="stat-card"><span>Mensajes clientes</span><strong id="statMessages">0</strong></article>
+          <article class="stat-card"><span>Clientes atendidos</span><strong id="statAttended">0</strong></article>
+          <article class="stat-card"><span>Tasa de éxito</span><strong id="statRate">0%</strong></article>
+        </div>
+
+        <div class="admin-tools panel">
+          <div class="filter-grid">
+            <label>Buscar
+              <input type="search" id="searchCases" placeholder="Ticket, cliente, empresa, teléfono" />
+            </label>
+            <label>Estado
+              <select id="filterStatus">
+                <option value="all">Todos</option>
+                <option>Nuevo</option>
+                <option>En seguimiento</option>
+                <option>Contestado</option>
+                <option>Ganado</option>
+                <option>Perdido</option>
+                <option>Cerrado</option>
+              </select>
+            </label>
+            <button class="btn secondary" id="downloadPdfBtn" type="button">Descargar reporte PDF</button>
+            <button class="btn ghost" id="downloadCsvBtn" type="button">Descargar CSV</button>
+          </div>
+        </div>
+
+        <div class="cases-layout">
+          <div class="panel cases-list">
+            <h3>Casos registrados</h3>
+            <div id="casesList" class="case-list-items"></div>
+          </div>
+          <div class="panel case-detail" id="caseDetail">
+            <div class="empty-state">
+              <strong>Seleccione un caso</strong>
+              <p>Al seleccionar un ticket podrá ver el historial, cambiar estado, registrar notas internas y contactar por WhatsApp Web.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>TeDefiendoLaboral.cl</strong>
+      <p>Sistema demo de denuncia laboral para publicar en GitHub Pages.</p>
+    </div>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+</body>
+</html>
